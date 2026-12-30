@@ -30,3 +30,8 @@ ln -s /etc/nginx/sites-available/vproapp /etc/nginx/sites-enabled/vproapp
 systemctl start nginx
 systemctl enable nginx
 systemctl restart nginx
+
+# firewall: SSH primero para no perder el acceso
+ufw allow 22/tcp
+ufw allow 80/tcp
+ufw --force enable

@@ -3,7 +3,7 @@
 Despliegue de una aplicación web Java multicapa en 5 máquinas virtuales con Vagrant y VirtualBox.
 
 **Parte 1 (este avance):** instalación y configuración manual de cada servicio.
-**Parte 2 (pendiente):** automatización del aprovisionamiento y su documentación.
+**Parte 2 (en curso):** aprovisionamiento automatizado con scripts de shell, en `vagrant/Automated_provisioning_WinMacIntel`.
 
 ## Arquitectura
 
@@ -65,6 +65,25 @@ sudo firewall-cmd --permanent --add-port=8080/tcp
 sudo firewall-cmd --reload
 ```
 
+## Parte 2: automatización
+
+```bash
+cd vagrant/Automated_provisioning_WinMacIntel
+vagrant up
+```
+
+En este entorno `rmq01` usa la IP 192.168.56.16. Los dos entornos comparten el resto de IPs, así que no deben estar encendidos a la vez.
+
+Correcciones sobre los scripts base del curso:
+
+| Script | Error | Corrección |
+|---|---|---|
+| `memcache.sh` | Memcached quedaba en `failed` porque conservaba `::1` | Reemplazar toda la línea `OPTIONS` y quitar el arranque manual duplicado |
+| `rabbitmq.sh` | `No route to host` en el puerto 5672 | Activar `firewalld` antes de abrir el puerto |
+| `tomcat.sh` | Desactivaba el firewall | Mantenerlo activo y abrir solo el 8080 |
+| `nginx.sh` | No configuraba firewall | Activar `ufw` con los puertos 22 y 80 |
+| `Vagrantfile` | Falló la descarga de `centos/stream9` (502) | Usar `generic/centos9s` |
+
 ## Créditos
 
-La aplicación VProfile y el `Vagrantfile` base provienen de [hkhcoder/vprofile-project](https://github.com/hkhcoder/vprofile-project). Mi trabajo en este repositorio es el despliegue de la infraestructura, el diagnóstico de problemas y la documentación.
+La aplicación VProfile, los `Vagrantfile` y los scripts base provienen de [hkhcoder/vprofile-project](https://github.com/hkhcoder/vprofile-project). Mi trabajo en este repositorio es el despliegue de la infraestructura, el diagnóstico de problemas y la documentación.

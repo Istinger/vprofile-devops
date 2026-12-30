@@ -61,7 +61,8 @@ rm -rf /usr/local/tomcat/webapps/ROOT*
 cp target/vprofile-v2.war /usr/local/tomcat/webapps/ROOT.war
 systemctl start tomcat
 sleep 20
-systemctl stop firewalld
-systemctl disable firewalld
+systemctl enable --now firewalld
+firewall-cmd --permanent --add-port=8080/tcp
+firewall-cmd --reload
 #cp /vagrant/application.properties /usr/local/tomcat/webapps/ROOT/WEB-INF/classes/application.properties
 systemctl restart tomcat
