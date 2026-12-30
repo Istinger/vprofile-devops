@@ -1,0 +1,9 @@
+.vagrant/
+target/
+*.log
+*.pem
+*.key
+private_key
+.idea/
+.vscode/
+*.pdf
